@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-function App() {
+import Manutencao from "./pages/Manutencao";
+import Aprovacao from "./pages/principal";
+import Perfumes from "./pages/perfumes";
+import Admin from "./pages/admin";
+
+import AdminShortcut from "./components/AdminShortcut"; // ✅ IMPORTA
+import RedirectPromoPage from "./pages/RedirectPromoPage";
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      {/* ✅ Atalho global (Ctrl+A+M / 3 dedos) */}
+      <AdminShortcut />
+
+      <Routes>
+        <Route path="/" element={<Aprovacao />} />
+        {/* <Route path="/aprovacao" element={<Aprovacao />} />
+        <Route path="/perfumes" element={<Perfumes />} /> */}
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/sucess" element={<RedirectPromoPage />} />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
